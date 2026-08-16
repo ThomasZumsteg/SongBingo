@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phil Collins/Genesis Bingo Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 0;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0;
+            padding: 8px 0;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        /* Page container - holds exactly 4 cards per page in landscape */
+        .page {
+            width: 11in;
+            height: 8.5in;
+            margin: 20px auto;
+            padding: 0.5in;
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #2c3e50;
+            padding: 8px;
+            box-shadow: none;
+            page-break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h2 {
+            text-align: center;
+            font-size: 12px;
+            margin: 0 0 6px 0;
+            padding: 0;
+            color: #2c3e50;
+            border-bottom: 1px solid #3498db;
+            padding-bottom: 3px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            background-color: #aaa;
+            flex: 1;
+        }
+
+        .song-cell {
+            background: white;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 8px;
+            min-height: 30px;
+            border: 1px solid #aaa;
+            overflow: hidden;
+        }
+
+        .song-title {
+            font-weight: bold;
+            margin-bottom: 1px;
+            color: #2c3e50;
+            font-size: 7px;
+            line-height: 1.1;
+        }
+
+        .song-artist {
+            color: #7f8c8d;
+            font-size: 6px;
+            margin-bottom: 1px;
+        }
+
+        .song-year {
+            color: #95a5a6;
+            font-size: 5px;
+        }
+
+        /* Print-friendly styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .page {
+                width: 11in;
+                height: 8.5in;
+                margin: 0.25;
+                padding: 0.5in;
+                gap: 8px;
+                page-break-after: always;
+                page-break-inside: avoid;
+            }
+
+            .card {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+
+            h1 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Phil Collins / Genesis Bingo</h1>
+    
+    {% for page_num in range((cards|length + 3) // 4) %}
+    <div class="page">
+        {% set start_idx = page_num * 4 %}
+        {% set end_idx = start_idx + 4 %}
+        {% for card_idx in range(start_idx, [end_idx, cards|length]|min) %}
+        <div class="card">
+            <h2>Card {{ card_idx + 1 }}</h2>
+            <div class="card-grid">
+                {% for row in cards[card_idx].rows %}
+                    {% for song in row %}
+                    <div class="song-cell">
+                        <div class="song-title">{{ song.title }}</div>
+                        <div class="song-artist">{{ song.artist }}</div>
+                        <div class="song-year">{{ song.year }}</div>
+                    </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</body>
+</html>

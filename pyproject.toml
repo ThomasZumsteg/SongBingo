@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bingo"
+version = "0.1.0"
+description = "A bingo application"
+requires-python = ">=3.13"
+dependencies = [
+    "click==8.4.2",
+    "Jinja2==3.1.6"
+]
